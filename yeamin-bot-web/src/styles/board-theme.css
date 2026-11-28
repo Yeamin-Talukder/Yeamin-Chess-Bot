@@ -1,0 +1,98 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Themed Chessground boards.
+   Wrap a board in `.themed-board` and set the variables from themeVars().
+   Replaces chessground.brown.css + chessground.cburnett.css.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.themed-board cg-board {
+    background-color: var(--sq-light);
+    background-image: var(--board-image);
+    background-size: cover;
+}
+
+/* ─── Pieces ─────────────────────────────────────────────────────────────── */
+
+.themed-board .cg-wrap piece { background-size: cover; }
+.themed-board .cg-wrap piece.pawn.white   { background-image: var(--wP); }
+.themed-board .cg-wrap piece.knight.white { background-image: var(--wN); }
+.themed-board .cg-wrap piece.bishop.white { background-image: var(--wB); }
+.themed-board .cg-wrap piece.rook.white   { background-image: var(--wR); }
+.themed-board .cg-wrap piece.queen.white  { background-image: var(--wQ); }
+.themed-board .cg-wrap piece.king.white   { background-image: var(--wK); }
+.themed-board .cg-wrap piece.pawn.black   { background-image: var(--bP); }
+.themed-board .cg-wrap piece.knight.black { background-image: var(--bN); }
+.themed-board .cg-wrap piece.bishop.black { background-image: var(--bB); }
+.themed-board .cg-wrap piece.rook.black   { background-image: var(--bR); }
+.themed-board .cg-wrap piece.queen.black  { background-image: var(--bQ); }
+.themed-board .cg-wrap piece.king.black   { background-image: var(--bK); }
+
+/* Lift the piece being dragged */
+.themed-board .cg-wrap piece.dragging {
+    filter: drop-shadow(0 10px 12px rgba(0,0,0,0.45));
+    cursor: grabbing;
+}
+
+.themed-board .cg-wrap.manipulable piece { cursor: grab; }
+
+/* ─── Square states ──────────────────────────────────────────────────────── */
+
+.themed-board cg-board square.last-move { background-color: var(--last-move); }
+.themed-board cg-board square.selected { background-color: rgba(20, 85, 30, 0.5); }
+.themed-board cg-board square.current-premove { background-color: rgba(52, 152, 219, 0.5); }
+
+.themed-board cg-board square.move-dest {
+    background: radial-gradient(rgba(10, 40, 20, 0.38) 21%, transparent 23%);
+}
+.themed-board cg-board square.premove-dest {
+    background: radial-gradient(rgba(20, 50, 110, 0.4) 21%, transparent 23%);
+}
+.themed-board cg-board square.oc.move-dest {
+    background: radial-gradient(transparent 0%, transparent 76%, rgba(10, 40, 20, 0.35) 78%);
+}
+.themed-board cg-board square.oc.premove-dest {
+    background: radial-gradient(transparent 0%, transparent 76%, rgba(20, 50, 110, 0.35) 78%);
+}
+.themed-board cg-board square.move-dest:hover { background: rgba(20, 85, 30, 0.3); }
+.themed-board cg-board square.premove-dest:hover { background: rgba(20, 50, 110, 0.25); }
+
+.themed-board cg-board square.check {
+    background: radial-gradient(ellipse at center, rgba(255, 30, 30, 1) 0%, rgba(231, 0, 0, 0.9) 25%, rgba(169, 0, 0, 0) 89%);
+    animation: check-pulse 1.1s ease-in-out infinite;
+}
+
+@keyframes check-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.55; }
+}
+
+/* ─── Coordinates (colour alternates with the squares they sit on) ───────── */
+
+.themed-board coords { font-weight: 700; font-family: var(--font); }
+
+.themed-board .orientation-white .ranks :nth-child(odd),
+.themed-board .orientation-white .files :nth-child(even),
+.themed-board .orientation-black .ranks :nth-child(even),
+.themed-board .orientation-black .files :nth-child(odd) {
+    color: var(--sq-dark);
+}
+
+.themed-board .orientation-white .ranks :nth-child(even),
+.themed-board .orientation-white .files :nth-child(odd),
+.themed-board .orientation-black .ranks :nth-child(odd),
+.themed-board .orientation-black .files :nth-child(even) {
+    color: var(--sq-light);
+}
+
+.themed-board.hide-coords coords { display: none; }
+
+/* ─── Static piece images (thumbnails, captured pieces) ──────────────────── */
+
+.piece-img {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    background-size: contain;
+    background-repeat: no-repeat;
+    background-position: center;
+    vertical-align: middle;
+}

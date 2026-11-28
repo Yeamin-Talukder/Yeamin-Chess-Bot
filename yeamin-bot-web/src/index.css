@@ -1,59 +1,92 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   Global design tokens
+   Text colours are picked to stay above WCAG AA contrast on the dark surfaces.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
 :root {
-  --color-green: #2ECC71;
-  --color-dark: #2C3E50;
-  --color-darker: #1A252F;
-  --color-yellow: #F1C40F;
-  --color-red: #C0392B;
-  --color-text: #ECF0F1;
-  --color-text-muted: #95A5A6;
+  /* Surfaces */
+  --bg: #080d12;
+  --bg-raised: #0d1820;
+  --bg-card: #111e2b;
+  --border: rgba(255, 255, 255, 0.07);
+  --border-strong: rgba(255, 255, 255, 0.14);
+
+  /* Text */
+  --text: #ecf0f1;
+  --text-muted: #9fb0bf;   /* body copy on dark  ~ 8:1 */
+  --text-subtle: #74889a;  /* labels / captions  ~ 5:1 */
+
+  /* Brand + accents */
+  --green: #2ecc71;
+  --green-deep: #27ae60;
+  --green-soft: rgba(46, 204, 113, 0.12);
+  --yellow: #f1c40f;
+  --blue: #3498db;
+  --purple: #9b59b6;
+  --red: #e74c3c;
+
+  /* Board (shared by decorative boards and the real game board) */
+  --sq-light: #c8d6b4;
+  --sq-dark: #6a9a5b;
+
+  --radius: 14px;
+  --font: 'Inter', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, 'Cascadia Code', monospace;
+
+  /* Legacy names kept for any component still using them */
+  --color-green: var(--green);
+  --color-dark: #2c3e50;
+  --color-darker: #1a252f;
+  --color-yellow: var(--yellow);
+  --color-red: #c0392b;
+  --color-text: var(--text);
+  --color-text-muted: var(--text-muted);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--color-darker);
-  color: var(--color-text);
-  font-family: 'Inter', system-ui, sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: var(--font);
   -webkit-font-smoothing: antialiased;
 }
 
-/* Card */
-.card {
-  background-color: var(--color-dark);
-  border-radius: 16px;
-  padding: 20px;
-  box-shadow: 0 4px 6px rgba(0,0,0,0.3);
+button {
+  font-family: inherit;
 }
 
-/* Buttons */
-.btn {
-  border: none;
-  border-radius: 12px;
-  padding: 12px 24px;
-  font-weight: 600;
-  font-size: 16px;
-  cursor: pointer;
-  transition: transform 0.2s, box-shadow 0.2s;
+a {
+  color: inherit;
 }
 
-.btn:active {
-  transform: scale(0.97);
+/* Visible keyboard focus everywhere, invisible for mouse users */
+:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 3px;
+  border-radius: 6px;
 }
 
-.btn-primary {
-  background-color: var(--color-green);
-  color: var(--color-darker);
-}
-
-.btn-secondary {
-  background-color: var(--color-dark);
-  color: white;
-  border: 1px solid rgba(255,255,255,0.1);
-}
-
-/* Glow Effect */
-.glow-green {
-  box-shadow: 0 0 15px rgba(46, 204, 113, 0.4);
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
 }
 
 /* Layout utilities */
@@ -63,8 +96,14 @@ body {
   flex-direction: column;
 }
 
-.flex-center {
-  display: flex;
-  align-items: center;
-  justify-content: center;
+/* Respect users who ask for less motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
