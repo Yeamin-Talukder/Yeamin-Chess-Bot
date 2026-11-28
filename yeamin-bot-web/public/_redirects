@@ -1,1 +1,6 @@
-/*    /index.html   200
+# Real files (robots.txt, sitemap.xml, assets…) are served first; these rules only apply when no file matches.
+# Known app routes render the SPA with 200.
+/play    /index.html   200
+/test    /index.html   200
+# Anything else is a genuine 404 (the SPA shows its Not Found page), so search engines don't index junk URLs.
+/*       /index.html   404

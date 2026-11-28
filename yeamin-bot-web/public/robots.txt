@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /test
+
+Sitemap: https://yeamin-chess-bot.netlify.app/sitemap.xml

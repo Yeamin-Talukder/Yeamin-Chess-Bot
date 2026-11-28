@@ -3,6 +3,7 @@ import { Chess } from 'chess.js';
 import { StockfishService } from '../../engine/StockfishService';
 import { YeaminModel } from '../../ml/ModelLoader';
 import { YeaminBot } from '../../bot/YeaminBot';
+import { usePageMeta } from '../usePageMeta';
 
 interface LogEntry {
     type: 'info' | 'user' | 'bot' | 'error' | 'system';
@@ -10,6 +11,7 @@ interface LogEntry {
 }
 
 export function TextTestPage() {
+    usePageMeta({ title: 'Text tester — Yeamin Chess Bot', path: '/test', noindex: true });
     const [logs, setLogs] = useState<LogEntry[]>([
         { type: 'system', text: '=== Yeamin Bot Text Tester ===' },
         { type: 'system', text: 'Initializing Stockfish + ML model...' },

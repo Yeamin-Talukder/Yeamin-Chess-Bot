@@ -96,6 +96,24 @@ a {
   flex-direction: column;
 }
 
+.route-fallback {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.route-spinner {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: 3px solid rgba(255, 255, 255, 0.12);
+  border-top-color: var(--green);
+  animation: route-spin 0.8s linear infinite;
+}
+
+@keyframes route-spin { to { transform: rotate(360deg); } }
+
 /* Respect users who ask for less motion */
 @media (prefers-reduced-motion: reduce) {
   *,

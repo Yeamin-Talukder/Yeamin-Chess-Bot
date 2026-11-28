@@ -2,30 +2,140 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#080d12" />
-    <meta name="color-scheme" content="dark" />
-    <title>Yeamin Chess Bot — play against a human-style chess AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <!-- Primary -->
+    <title>Yeamin Chess Bot — Play Chess Against a Human-Like AI</title>
     <meta
       name="description"
-      content="A chess bot trained on 10,994 real Chess.com games. Stockfish finds the candidate moves; a gradient-boosted model picks the one Yeamin would actually play."
+      content="Play free online chess against an AI trained on 10,994 real games. Stockfish finds the moves; machine learning picks the one a real player would choose."
     />
-    <meta property="og:title" content="Yeamin Chess Bot" />
+    <link rel="canonical" href="https://yeamin-chess-bot.netlify.app/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="author" content="Yeamin Talukder" />
+    <meta name="theme-color" content="#080d12" />
+    <meta name="color-scheme" content="dark" />
+
+    <!-- Icons -->
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Open Graph (Facebook, LinkedIn, Discord, WhatsApp…) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Yeamin Chess Bot" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:url" content="https://yeamin-chess-bot.netlify.app/" />
+    <meta property="og:title" content="Yeamin Chess Bot — Play Chess Against a Human-Like AI" />
     <meta
       property="og:description"
-      content="Play against a chess AI that imitates one real player's style, trained on 10,994 of his games."
+      content="A chess AI trained on 10,994 real games to play like one person — openings, habits and mistakes included. Free, in your browser."
     />
-    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://yeamin-chess-bot.netlify.app/og-image.png" />
+    <meta property="og:image:width" content="1280" />
+    <meta property="og:image:height" content="640" />
+    <meta property="og:image:alt" content="Yeamin Chess Bot: a chess board with the bot explaining why it played Nxe4" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Yeamin Chess Bot — Play Chess Against a Human-Like AI" />
+    <meta
+      name="twitter:description"
+      content="A chess AI trained on 10,994 real games to play like one person. Free, in your browser."
+    />
+    <meta name="twitter:image" content="https://yeamin-chess-bot.netlify.app/og-image.png" />
+    <meta name="twitter:image:alt" content="Yeamin Chess Bot: a chess board with the bot explaining why it played Nxe4" />
+
+    <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;700&display=swap"
       rel="stylesheet"
     />
+
+    <!-- Structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebSite",
+            "@id": "https://yeamin-chess-bot.netlify.app/#website",
+            "url": "https://yeamin-chess-bot.netlify.app/",
+            "name": "Yeamin Chess Bot",
+            "inLanguage": "en"
+          },
+          {
+            "@type": "WebApplication",
+            "@id": "https://yeamin-chess-bot.netlify.app/#app",
+            "name": "Yeamin Chess Bot",
+            "url": "https://yeamin-chess-bot.netlify.app/",
+            "description": "Play chess against an AI trained on 10,994 real Chess.com games. Stockfish proposes candidate moves and a gradient-boosted model picks the one the player would most likely choose.",
+            "applicationCategory": "GameApplication",
+            "genre": "Chess",
+            "operatingSystem": "Any (web browser)",
+            "browserRequirements": "Requires JavaScript and WebAssembly",
+            "isAccessibleForFree": true,
+            "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+            "image": "https://yeamin-chess-bot.netlify.app/og-image.png",
+            "screenshot": "https://yeamin-chess-bot.netlify.app/og-image.png",
+            "author": {
+              "@type": "Person",
+              "name": "Yeamin Talukder",
+              "url": "https://github.com/Yeamin-Talukder"
+            },
+            "isPartOf": { "@id": "https://yeamin-chess-bot.netlify.app/#website" }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://yeamin-chess-bot.netlify.app/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Is Yeamin Chess Bot free? Do I need an account?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes, it is free and needs no sign-up. The chess engine and the style model run in your browser." }
+              },
+              {
+                "@type": "Question",
+                "name": "How is it different from playing against Stockfish?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Stockfish picks the objectively best move. This bot uses Stockfish to find candidate moves, then a machine-learning model trained on 10,994 of Yeamin's games picks the one he would most likely play. It matches his real move 42.4% of the time, compared with 36.9% for Stockfish's first choice." }
+              },
+              {
+                "@type": "Question",
+                "name": "How strong is the bot?",
+                "acceptedAnswer": { "@type": "Answer", "text": "You choose. Search depth ranges from 3 (instant) to 18 (about 90 seconds per move), and the personality slider sets how often it plays the engine's best move versus Yeamin's most likely move, mistakes included." }
+              },
+              {
+                "@type": "Question",
+                "name": "Does it work on phones?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes. The site works on phones, tablets and desktops. After the page loads, every move is calculated on your device, with no server round-trip." }
+              },
+              {
+                "@type": "Question",
+                "name": "Can I make a bot that plays like me?",
+                "acceptedAnswer": { "@type": "Answer", "text": "Yes. The project is open source. Its Python pipeline downloads any Chess.com player's games, analyses them with Stockfish, trains the style model and exports it to the web app." }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
+    <noscript>
+      <main style="max-width:640px;margin:48px auto;padding:0 20px;font-family:system-ui,sans-serif;color:#ecf0f1;line-height:1.6">
+        <h1>Yeamin Chess Bot — play chess against a human-like AI</h1>
+        <p>
+          A chess bot trained on 10,994 real Chess.com games. Stockfish finds the candidate moves and a
+          machine-learning model picks the one Yeamin would actually play — his openings, habits and mistakes.
+        </p>
+        <p>Playing requires JavaScript and WebAssembly. Please enable JavaScript to start a game.</p>
+        <p><a href="https://github.com/Yeamin-Talukder/Yeamin-Chess-Bot" style="color:#2ecc71">Source code on GitHub</a></p>
+      </main>
+    </noscript>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

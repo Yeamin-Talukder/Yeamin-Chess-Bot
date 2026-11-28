@@ -1,0 +1,69 @@
+.nf-root {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 24px;
+    text-align: center;
+    background: radial-gradient(600px 400px at 50% 35%, rgba(46,204,113,0.1), transparent 70%), var(--bg);
+}
+
+.nf-board {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    width: 160px;
+    aspect-ratio: 1;
+    margin-bottom: 16px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    transform: rotate(-6deg);
+}
+
+.nf-l { background: var(--sq-light); }
+.nf-d { background: var(--sq-dark); }
+
+.nf-king {
+    position: absolute;
+    left: 25%;
+    top: 25%;
+    width: 25%;
+    height: 25%;
+    animation: nf-tip 2.4s ease-in-out infinite;
+    transform-origin: bottom center;
+}
+
+.nf-king .piece-img { width: 100%; height: 100%; filter: drop-shadow(0 4px 4px rgba(0,0,0,0.35)); }
+
+@keyframes nf-tip {
+    0%, 60%, 100% { transform: rotate(0); }
+    70% { transform: rotate(-12deg); }
+    80% { transform: rotate(8deg); }
+}
+
+.nf-code { margin: 0; font-family: var(--font-mono); font-weight: 700; color: var(--green); letter-spacing: 0.2em; }
+.nf-title { margin: 0; font-size: clamp(28px, 5vw, 40px); font-weight: 900; letter-spacing: -0.03em; }
+.nf-text { margin: 0 0 14px; color: var(--text-muted); font-size: 16px; }
+
+.nf-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+
+.nf-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border-strong);
+    color: var(--text);
+    font-weight: 700;
+    text-decoration: none;
+    transition: transform 0.15s, background 0.15s;
+}
+
+.nf-btn:hover { transform: translateY(-2px); background: rgba(255,255,255,0.06); }
+.nf-primary { background: var(--green); border-color: transparent; color: var(--bg); }
+.nf-primary:hover { background: #3ad97e; }
